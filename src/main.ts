@@ -64,9 +64,6 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
     <a href="#" aria-label="link"><img src="${idkSvg}" alt="link" class="footer-icon"/></a>
   </div>
 </footer>
-
-<div class="ticks"></div>
-<section id="spacer"></section>
 `;
 
 const counterBtn = document.querySelector<HTMLButtonElement>("#counter");

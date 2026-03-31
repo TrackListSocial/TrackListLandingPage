@@ -145,31 +145,38 @@ code {
     transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4);
   }
 
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8);
+  .email-form input {
+    width: min(420px, 100%);
+    height: 48px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(15,15,15,0.85);
+    color: var(--text-h);
+    box-shadow: none;
+    font-size: 15px;
+    transition: border-color 180ms ease, transform 120ms ease;
   }
-}
-
-#app {
-  width: 1440px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
+  .email-form input::placeholder {
+    color: var(--text);
+    opacity: 0.6;
+  }
+  .email-form input:focus {
+    outline: none;
+    border-color: rgba(192,132,252,0.36);
+    box-shadow: 0 8px 30px rgba(176,94,255,0.12);
+  }
   flex-direction: column;
   box-sizing: border-box;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: visible;
 }
 
 #center {
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: -25px;
   place-content: center;
   place-items: center;
   flex-grow: 1;
@@ -304,7 +311,7 @@ code {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 28px 0;
+  padding: 28px 72px;
 }
 .logo {
   color: var(--accent);
@@ -329,7 +336,9 @@ code {
   margin: 0 auto;
   position: relative;
   z-index: 2;
+  text-align: center;
 }
+
 .hero-shape {
   position: absolute;
   left: -120px;
@@ -362,7 +371,7 @@ code {
 }
 .accent-line {
   display: inline-block;
-  background: linear-gradient(90deg, #f3d9ff, #b070ff);
+  background: linear-gradient(90deg, #CC97FF, #b070ff);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -377,43 +386,67 @@ code {
 }
 
 .email-form {
-  display: inline-flex;
-  gap: 12px;
+  display: flex;
+  gap: 18px;
   margin-top: 22px;
   align-items: center;
   justify-content: center;
 }
 .email-form input {
-  width: 360px;
-  padding: 16px 20px;
+  width: min(420px, 100%);
+  height: 48px;
+  padding: 12px 20px;
   border-radius: 999px;
-  border: none;
-  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(15,15,15,0.85);
   color: var(--text-h);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+  box-shadow: none;
+  font-size: 15px;
+  transition: border-color 180ms ease, transform 120ms ease;
 }
 .email-form input::placeholder {
   color: var(--text);
-  opacity: 0.8;
+  opacity: 0.6;
 }
 .btn-primary {
-  background: linear-gradient(90deg, #d2a6ff, #b07eff);
+  background: linear-gradient(90deg, #CC97FF, #b070ff);
   color: #0b0710;
-  padding: 12px 22px;
+  height: 48px;
+  min-width: 120px;
+  padding: 0 20px;
   border-radius: 999px;
   border: none;
   cursor: pointer;
-  box-shadow: 0 10px 30px rgba(176, 94, 255, 0.16);
+  box-shadow: 0 10px 30px rgba(176, 94, 255, 0.22);
   font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 120ms ease, box-shadow 180ms ease;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(176, 94, 255, 0.26);
+}
+
+.email-subtext {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text);
+  opacity: 0.6;
+  letter-spacing: 1px;
 }
 
 .features {
   display: flex;
   gap: 24px;
-  margin-top: 48px;
-  margin-bottom: 56px;
+  margin-top: 36px;
+  margin-bottom: 36px;
   justify-content: center;
   z-index: 2;
+  align-items: center;
 }
 .card {
   background: rgba(255,255,255,0.02);
@@ -458,7 +491,7 @@ code {
   display: flex;
   justify-content: space-between;
   gap: 24px;
-  padding: 32px 0;
+  padding: 32px 72px;
   border-top: 1px solid var(--border);
   align-items: center;
   z-index: 2;
@@ -487,6 +520,7 @@ code {
 }
 .footer-left {
   text-align: left;
+  padding-left: 8px;
 }
 .logo-img {
   width: 110px;
@@ -498,6 +532,7 @@ code {
   height: 20px;
   display: block;
 }
+.footer-right { padding-right: 8px; }
 .footer-right a { display:inline-flex; align-items:center; }
 .footer-right a {
   margin-left: 12px;
