@@ -1,0 +1,66 @@
+import "./style.css";
+import heroImg from "./assets/hero.png";
+import { setupCounter } from "./counter.ts";
+
+document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
+<header class="site-header">
+  <div class="logo">TRACKLIST</div>
+  <nav class="top-links">
+    <a href="#">Discord</a>
+    <a href="#">Instagram</a>
+    <a href="#">Twitter</a>
+  </nav>
+</header>
+
+<main id="center">
+  <div class="hero-container">
+    <img src="${heroImg}" alt="decor" class="hero-shape" />
+    <div class="pill">COMING SOON • 2026</div>
+    <h1 class="hero-title">Something big is<br/><span class="accent-line">hitting the track.</span></h1>
+    <p class="lead">A digital after-party for music — share, discover, and connect with creators.</p>
+
+    <form class="email-form" action="#" onsubmit="event.preventDefault();">
+      <input type="email" placeholder="Enter your email" aria-label="Email" />
+      <button class="btn-primary" type="submit">Notify Me</button>
+    </form>
+  </div>
+
+  <div class="features">
+    <div class="card">
+      <div class="card-icon">🎚️</div>
+      <h3>Immersive Feeds</h3>
+      <p>Visual music discovery powered by editorial aesthetics.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧬</div>
+      <h3>MusicDNA</h3>
+      <p>Discover your MusicDNA by liking, echoing and following your favorite artists.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔑</div>
+      <h3>Artist Tokens</h3>
+      <p>Direct support and early access rewards for superfans.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-left"><strong>TrackList</strong><div class="muted">© 2026 TrackList. Join the Digital After-Party.</div></div>
+  <div class="footer-center">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-right">
+    <a href="#" aria-label="gallery">📸</a>
+    <a href="#" aria-label="chat">💬</a>
+    <a href="#" aria-label="apps">🔗</a>
+  </div>
+</footer>
+
+<div class="ticks"></div>
+<section id="spacer"></section>
+`;
+
+const counterBtn = document.querySelector<HTMLButtonElement>("#counter");
+if (counterBtn) setupCounter(counterBtn);
