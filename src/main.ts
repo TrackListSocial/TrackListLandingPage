@@ -9,6 +9,23 @@ import iconMusicDNA from "./assets/musicdna.svg";
 import iconTokens from "./assets/tokens.svg";
 import { setupCounter } from "./counter.ts";
 
+// Mobile detection: add `is-mobile` class to the document element for targeted styles
+const isMobileDevice = () => {
+  try {
+    const ua = navigator.userAgent || "";
+    const mobileUA = /Mobi|Android|iPhone|iPad|iPod|Opera Mini|IEMobile/;
+    return (typeof window !== "undefined") && (window.matchMedia && window.matchMedia("(max-width: 768px)").matches || mobileUA.test(ua));
+  } catch (e) {
+    return false;
+  }
+};
+
+if (isMobileDevice()) document.documentElement.classList.add("is-mobile");
+window.addEventListener("resize", () => {
+  if (window.matchMedia && window.matchMedia("(max-width: 768px)").matches) document.documentElement.classList.add("is-mobile");
+  else document.documentElement.classList.remove("is-mobile");
+});
+
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 <header class="site-header">
   <div class="logo"><img src="${logoSvg}" alt="TrackList" class="logo-img"/></div>

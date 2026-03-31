@@ -565,10 +565,31 @@ code {
 }
 
 @media (max-width: 1024px) {
-  .hero-title { font-size: 36px; }
-  .features { flex-direction: column; gap: 18px; align-items: center; margin-top: 28px; }
-  .email-form input { width: min(100%, 260px); }
-  .site-header { padding: 18px 0; }
+  .hero-title { font-size: 48px; padding: 0 12px; }
+  .features { flex-direction: column; gap: 18px; align-items: center; margin-top: 28px; padding: 0 18px; }
+  .email-form input { width: min(100%, 320px); }
+  .site-header { padding: 18px 18px; }
   .top-links a { margin-left: 12px; font-size: 13px; }
   .card { width: 100%; max-width: 520px; }
+  .hero-container { padding: 40px 18px 40px; }
+}
+
+/* Small phones: give elements room to breathe and stack controls */
+@media (max-width: 480px) {
+  .hero-title { font-size: 46px; line-height: 1.12; margin: 8px 0 12px; }
+  .hero-container { padding: 28px 18px 36px; max-width: 100%; }
+  .email-form { flex-direction: column; gap: 12px; align-items: stretch; margin-top: 18px; }
+  .email-form input { width: 100%; max-width: none; }
+  .btn-primary { width: 100%; min-width: 0; }
+  .site-header { padding: 14px 18px; }
+  .top-links { display: flex; gap: 12px; }
+  .top-links a { margin-left: 0; padding: 8px; border-radius: 10px; }
+  .features { padding: 0 18px; gap: 16px; margin-top: 20px; flex-direction: column; align-items: stretch; }
+  .card { width: 100%; padding: 16px; border-radius: 12px; }
+  .site-footer { padding: 20px 18px; flex-direction: column; align-items: center; text-align: center; gap: 8px; position: relative; }
+  .footer-center { position: static; transform: none; left: auto; display: flex; gap: 12px; }
+  .footer-left { padding-left: 0; text-align: center; }
+  .footer-right { padding-right: 0; }
+  .logo-img { width: 92px; }
+  #app::before, #app::after { display: none; }
 }
