@@ -1,10 +1,17 @@
 import "./style.css";
 import heroImg from "./assets/hero.png";
+import logoSvg from "./assets/logo.svg";
+import cameraSvg from "./assets/camera.svg";
+import chatSvg from "./assets/chat.svg";
+import idkSvg from "./assets/idk.svg";
+import iconImmersive from "./assets/immersive.svg";
+import iconMusicDNA from "./assets/musicdna.svg";
+import iconTokens from "./assets/tokens.svg";
 import { setupCounter } from "./counter.ts";
 
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 <header class="site-header">
-  <div class="logo">TRACKLIST</div>
+  <div class="logo"><img src="${logoSvg}" alt="TrackList" class="logo-img"/></div>
   <nav class="top-links">
     <a href="#">Discord</a>
     <a href="#">Instagram</a>
@@ -27,17 +34,17 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 
   <div class="features">
     <div class="card">
-      <div class="card-icon">🎚️</div>
+      <div class="card-icon"><img src="${iconImmersive}" alt="Immersive Feeds icon"/></div>
       <h3>Immersive Feeds</h3>
       <p>Visual music discovery powered by editorial aesthetics.</p>
     </div>
     <div class="card">
-      <div class="card-icon">🧬</div>
+      <div class="card-icon"><img src="${iconMusicDNA}" alt="MusicDNA icon"/></div>
       <h3>MusicDNA</h3>
       <p>Discover your MusicDNA by liking, echoing and following your favorite artists.</p>
     </div>
     <div class="card">
-      <div class="card-icon">🔑</div>
+      <div class="card-icon"><img src="${iconTokens}" alt="Artist Tokens icon"/></div>
       <h3>Artist Tokens</h3>
       <p>Direct support and early access rewards for superfans.</p>
     </div>
@@ -52,9 +59,9 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
     <a href="#">Contact</a>
   </div>
   <div class="footer-right">
-    <a href="#" aria-label="gallery">📸</a>
-    <a href="#" aria-label="chat">💬</a>
-    <a href="#" aria-label="apps">🔗</a>
+    <a href="#" aria-label="gallery"><img src="${cameraSvg}" alt="gallery" class="footer-icon"/></a>
+    <a href="#" aria-label="chat"><img src="${chatSvg}" alt="chat" class="footer-icon"/></a>
+    <a href="#" aria-label="link"><img src="${idkSvg}" alt="link" class="footer-icon"/></a>
   </div>
 </footer>
 
