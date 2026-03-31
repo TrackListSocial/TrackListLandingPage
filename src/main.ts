@@ -20,8 +20,6 @@ const isMobileDevice = () => {
   }
 };
 
-document.title = "TrackList";
-
 if (isMobileDevice()) document.documentElement.classList.add("is-mobile");
 window.addEventListener("resize", () => {
   if (window.matchMedia && window.matchMedia("(max-width: 768px)").matches) document.documentElement.classList.add("is-mobile");
