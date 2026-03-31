@@ -20,6 +20,8 @@ const isMobileDevice = () => {
   }
 };
 
+document.title = "TrackList";
+
 if (isMobileDevice()) document.documentElement.classList.add("is-mobile");
 window.addEventListener("resize", () => {
   if (window.matchMedia && window.matchMedia("(max-width: 768px)").matches) document.documentElement.classList.add("is-mobile");
@@ -27,11 +29,6 @@ window.addEventListener("resize", () => {
 });
 
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrackList</title>
-</head>
 <header class="site-header">
   <div class="logo"><img src="${logoSvg}" alt="TrackList" class="logo-img"/></div>
   <nav class="top-links">
